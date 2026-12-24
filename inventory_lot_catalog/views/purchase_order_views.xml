@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_marketing" model="ir.ui.view">
+        <field name="name">purchase.order.form.marketing</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="after">
+                <field name="lot_sequence" optional="show"/>
+                <field name="lot_ids" widget="many2many_tags" column_invisible="1"/>
+                <field name="lot_length" optional="show" readonly="parent.state == 'purchase'"/>
+                <field name="lot_width" optional="show" readonly="parent.state == 'purchase'"/>
+                <field name="lot_height" optional="show" readonly="parent.state == 'purchase'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="before">
+                <field name="lot_sequence"/>
+                <field name="lot_ids" widget="many2many_tags" invisible="1"/>
+                <field name="lot_length" readonly="parent.state == 'purchase'"/>
+                <field name="lot_width" readonly="parent.state == 'purchase'"/>
+                <field name="lot_height" readonly="parent.state == 'purchase'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

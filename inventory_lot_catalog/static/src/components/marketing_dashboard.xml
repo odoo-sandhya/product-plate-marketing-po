@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing.MarketingDashboard">
+        <div class="o_marketing_dashboard d-flex flex-column flex-lg-row p-3 p-lg-4 gap-4">
+
+            <!-- LEFT SIDEBAR (Only on Products & Lots tab) -->
+            <div t-if="state.activeTab === 'products'" class="mkt-sidebar">
+                <div class="mkt-filters-panel bg-white p-4 rounded-4 shadow-sm border border-light">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fw-bold text-dark" style="font-size: 0.95rem;">Quick Filters</span>
+                        <a href="#" class="text-primary text-decoration-none fw-medium" style="font-size: 0.8rem;" t-on-click.prevent="clearAllFilters">Clear All</a>
+                    </div>
+
+                    <!-- Search Filter -->
+                    <div class="mb-3">
+                        <label class="form-label fw-medium text-dark mb-1" style="font-size: 0.85rem;">Search</label>
+                        <div class="position-relative">
+                            <input
+                                type="search"
+                                class="form-control form-control-sm border-0 bg-light rounded-3 py-2 px-3 pe-4"
+                                placeholder="Name, lot, code, category..."
+                                t-att-value="state.search"
+                                t-on-input="onSearchInput"
+                                style="font-size: 0.85rem;"
+                            />
+                            <i class="fa fa-search text-muted position-absolute" style="right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem;"/>
+                        </div>
+                    </div>
+
+                    <!-- Lot Dimensions Filter -->
+                    <div class="mb-3">
+                        <label class="form-label fw-medium text-dark mb-1" style="font-size: 0.85rem;">Lot Dimensions (L × W × H)</label>
+                        <div class="d-flex align-items-center gap-1">
+                            <input
+                                type="number"
+                                min="0"
+                                step="any"
+                                class="form-control form-control-sm border-0 bg-light rounded-3 py-2 px-2"
+                                placeholder="L"
+                                t-att-value="state.lotLength"
+                                t-on-input="onLotLengthInput"
+                                style="font-size: 0.85rem;"
+                            />
+                            <span class="text-muted small">×</span>
+                            <input
+                                type="number"
+                                min="0"
+                                step="any"
+                                class="form-control form-control-sm border-0 bg-light rounded-3 py-2 px-2"
+                                placeholder="W"
+                                t-att-value="state.lotWidth"
+                                t-on-input="onLotWidthInput"
+                                style="font-size: 0.85rem;"
+                            />
+                            <span class="text-muted small">×</span>
+                            <input
+                                type="number"
+                                min="0"
+                                step="any"
+                                class="form-control form-control-sm border-0 bg-light rounded-3 py-2 px-2"
+                                placeholder="H"
+                                t-att-value="state.lotHeight"
+                                t-on-input="onLotHeightInput"
+                                style="font-size: 0.85rem;"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Quantity Range Filter -->
+                    <div class="mb-3">
+                        <label class="form-label fw-medium text-dark mb-1" style="font-size: 0.85rem;">Quantity Range</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input
+                                type="number"
+                                min="0"
+                                class="form-control form-control-sm border-0 bg-light rounded-3 py-2 px-2"
+                                placeholder="Min"
+                                t-att-value="state.minQty"
+                                t-on-input="onMinQtyInput"
+                                style="font-size: 0.85rem;"
+                            />
+                            <span class="text-muted small">–</span>
+                            <input
+                                type="number"
+                                min="0"
+                                class="form-control form-control-sm border-0 bg-light rounded-3 py-2 px-2"
+                                placeholder="Max"
+                                t-att-value="state.maxQty"
+                                t-on-input="onMaxQtyInput"
+                                style="font-size: 0.85rem;"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Stock Availability -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.85rem;">Availability</label>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="form-check d-flex justify-content-between align-items-center mb-0 ps-0">
+                                <div class="d-flex align-items-center">
+                                    <input class="form-check-input m-0 rounded-1 border-dark" type="checkbox" id="avail_instock"
+                                           t-att-checked="state.inStockOnly"
+                                           t-on-change="() => this.setInStockFilter(true)"
+                                           style="width: 1.1em; height: 1.1em; cursor: pointer;"/>
+                                    <label class="form-check-label ms-2 text-dark" style="font-size: 0.85rem; cursor: pointer;" for="avail_instock">
+                                        In Stock Only
+                                    </label>
+                                </div>
+                                <span class="text-dark fw-medium" style="font-size: 0.8rem;" t-esc="state.kpis.in_stock_lots"/>
+                            </div>
+                            <div class="form-check d-flex justify-content-between align-items-center mb-0 ps-0">
+                                <div class="d-flex align-items-center">
+                                    <input class="form-check-input m-0 rounded-1 border-dark" type="checkbox" id="avail_all"
+                                           t-att-checked="!state.inStockOnly"
+                                           t-on-change="() => this.setInStockFilter(false)"
+                                           style="width: 1.1em; height: 1.1em; cursor: pointer;"/>
+                                    <label class="form-check-label ms-2 text-dark" style="font-size: 0.85rem; cursor: pointer;" for="avail_all">
+                                        All Lots
+                                    </label>
+                                </div>
+                                <span class="text-dark fw-medium" style="font-size: 0.8rem;" t-esc="state.kpis.total_lots"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Categories -->
+                    <div t-if="state.categories.length" class="mb-3">
+                        <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.85rem;">Product Category</label>
+                        <div class="d-flex flex-column gap-2" style="max-height: 200px; overflow-y: auto;">
+                            <t t-foreach="state.categories" t-as="cat" t-key="cat.id">
+                                <div class="form-check d-flex justify-content-between align-items-center mb-0 ps-0">
+                                    <div class="d-flex align-items-center text-truncate pe-2">
+                                        <input class="form-check-input m-0 rounded-1 border-dark flex-shrink-0" type="checkbox" t-att-id="'cat_' + cat.id"
+                                               t-att-checked="state.selectedCategories.includes(cat.id)"
+                                               t-on-change="() => this.toggleCategory(cat.id)"
+                                               style="width: 1.1em; height: 1.1em; cursor: pointer;"/>
+                                        <label class="form-check-label ms-2 text-dark text-truncate" style="font-size: 0.85rem; cursor: pointer;" t-att-for="'cat_' + cat.id" t-esc="cat.name"/>
+                                    </div>
+                                    <span class="text-dark fw-medium flex-shrink-0" style="font-size: 0.8rem;" t-esc="cat.count"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <div t-if="state.products.length" class="mb-3">
+                        <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.85rem;">Products</label>
+                        <div class="d-flex flex-column gap-2" style="max-height: 220px; overflow-y: auto;">
+                            <t t-foreach="state.products" t-as="prod" t-key="prod.id">
+                                <div class="form-check d-flex justify-content-between align-items-center mb-0 ps-0">
+                                    <div class="d-flex align-items-center text-truncate pe-2">
+                                        <input class="form-check-input m-0 rounded-1 border-dark flex-shrink-0" type="checkbox" t-att-id="'prod_' + prod.id"
+                                               t-att-checked="state.selectedProducts.includes(prod.id)"
+                                               t-on-change="() => this.toggleProduct(prod.id)"
+                                               style="width: 1.1em; height: 1.1em; cursor: pointer;"/>
+                                        <label class="form-check-label ms-2 text-dark text-truncate" style="font-size: 0.85rem; cursor: pointer;" t-att-for="'prod_' + prod.id" t-esc="prod.name"/>
+                                    </div>
+                                    <span class="text-dark fw-medium flex-shrink-0" style="font-size: 0.8rem;" t-esc="prod.count"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="flex-grow-1 min-w-0">
+                <!-- Header Row -->
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <h2 class="fw-bold text-dark mb-1" style="font-size: 1.65rem;">Marketing</h2>
+                        <div class="text-muted" style="font-size: 0.88rem;">Manage, share product lots via WhatsApp, and track message history.</div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <!-- Top Tab Switcher -->
+                        <div class="mkt-segmented-control d-inline-flex align-items-center p-1 rounded-pill">
+                            <button
+                                type="button"
+                                t-att-class="'mkt-seg-btn rounded-pill fw-semibold px-3 py-1 ' + (state.activeTab === 'products' ? 'active' : '')"
+                                t-on-click="() => this.switchTab('products')"
+                            >
+                                <i class="fa fa-th-large me-1"/> Products &amp; Lots
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="'mkt-seg-btn rounded-pill fw-semibold px-3 py-1 d-inline-flex align-items-center gap-2 ' + (state.activeTab === 'history' ? 'active' : '')"
+                                t-on-click="() => this.switchTab('history')"
+                            >
+                                <span><i class="fa fa-history me-1"/> History</span>
+                                <span class="mkt-seg-badge badge rounded-pill" t-esc="state.kpis.sent_messages"/>
+                            </button>
+                        </div>
+
+                        <!-- Top Search Input (Products Tab) -->
+                        <div t-if="state.activeTab === 'products'" class="input-group input-group-sm" style="width: 250px;">
+                            <input
+                                type="search"
+                                class="form-control bg-white border rounded-start-3 py-2 px-3"
+                                placeholder="Search name, lot, code..."
+                                t-att-value="state.search"
+                                t-on-input="onSearchInput"
+                            />
+                            <span class="input-group-text bg-primary text-white border-primary rounded-end-3 px-3">
+                                <i class="fa fa-search"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 1: PRODUCTS & LOTS ==================== -->
+                <t t-if="state.activeTab === 'products'">
+                    <!-- KPI Cards Row -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm h-100">
+                                <div class="mkt-kpi-label text-muted">TOTAL LOTS</div>
+                                <div class="mkt-kpi-value text-dark" t-esc="state.kpis.total_lots"/>
+                                <div class="mkt-kpi-sub text-muted">All tracked lots</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm h-100">
+                                <div class="mkt-kpi-label text-muted">IN STOCK</div>
+                                <div class="mkt-kpi-value text-success" t-esc="state.kpis.in_stock_lots"/>
+                                <div class="mkt-kpi-sub text-muted">Available for sharing</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm h-100">
+                                <div class="mkt-kpi-label text-muted">DISPLAYED QTY</div>
+                                <div class="mkt-kpi-value text-primary" t-esc="state.kpis.total_qty"/>
+                                <div class="mkt-kpi-sub text-muted"><t t-esc="state.kpis.displayed_lots"/> lots shown</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card mkt-kpi-clickable bg-white p-3 rounded-4 border shadow-sm h-100" t-on-click="() => this.switchTab('history')">
+                                <div class="mkt-kpi-label text-muted">WHATSAPP SENT</div>
+                                <div class="mkt-kpi-value text-info" t-esc="state.kpis.sent_messages"/>
+                                <div class="mkt-kpi-sub text-primary">View message history →</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Filter & Pagination Bar -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <div class="mkt-segmented-control d-inline-flex align-items-center p-1 rounded-pill">
+                            <button
+                                type="button"
+                                t-att-class="'mkt-seg-btn rounded-pill px-3 py-1 fw-semibold ' + (state.inStockOnly ? 'active' : '')"
+                                t-on-click="() => this.setInStockFilter(true)"
+                            >
+                                Current Stock
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="'mkt-seg-btn rounded-pill px-3 py-1 fw-semibold ' + (!state.inStockOnly ? 'active' : '')"
+                                t-on-click="() => this.setInStockFilter(false)"
+                            >
+                                All Lots
+                            </button>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="text-muted small fw-medium" t-esc="pageRangeLabel"/>
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-white border bg-white" t-att-disabled="state.currentPage &lt;= 1" t-on-click="prevPage">
+                                    <i class="fa fa-chevron-left"/>
+                                </button>
+                                <button type="button" class="btn btn-white border bg-white" t-att-disabled="state.currentPage &gt;= totalPages" t-on-click="nextPage">
+                                    <i class="fa fa-chevron-right"/>
+                                </button>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm text-decoration-none fw-medium p-0" t-on-click="toggleSelectAll">
+                                <t t-if="allPagedSelected">Unselect all</t>
+                                <t t-else="">Select all</t>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div t-if="state.loading" class="bg-white p-5 rounded-4 shadow-sm border text-center text-muted">
+                        <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                        <div>Loading product lots...</div>
+                    </div>
+
+                    <!-- Empty -->
+                    <div t-elif="!state.items.length" class="bg-white p-5 rounded-4 shadow-sm border text-center text-muted">
+                        <i class="fa fa-inbox fa-2x mb-2"/>
+                        <div>No product lots found matching your filters.</div>
+                    </div>
+
+                    <!-- 6-Column Responsive Card Grid -->
+                    <div t-else="" class="mkt-cards-grid">
+                        <t t-foreach="pagedItems" t-as="item" t-key="item.id">
+                            <div
+                                t-att-class="'mkt-lot-card bg-white rounded-4 shadow-sm overflow-hidden d-flex flex-column ' + (isLotSelected(item.id) ? 'mkt-card-selected' : 'border')"
+                                t-on-click="() => this.toggleLotSelection(item.id)"
+                            >
+                                <!-- Card Image Area -->
+                                <div class="mkt-card-img-wrap position-relative">
+                                    <img
+                                        t-if="item.has_image"
+                                        t-att-src="item.image_url"
+                                        class="w-100 h-100 mkt-card-img"
+                                        alt="Product"
+                                    />
+                                    <div t-else="" class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                                        <i class="fa fa-picture-o fa-2x opacity-25"/>
+                                    </div>
+
+                                    <!-- Top-Left Selection Checkbox -->
+                                    <div class="position-absolute top-0 start-0 p-2" t-on-click.stop="">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input mkt-card-checkbox shadow-sm"
+                                            t-att-checked="isLotSelected(item.id)"
+                                            t-on-change="() => this.toggleLotSelection(item.id)"
+                                        />
+                                    </div>
+
+                                    <!-- Top-Right Status Dot -->
+                                    <div class="position-absolute top-0 end-0 p-2">
+                                        <span t-att-class="'mkt-status-dot ' + (item.qty > 0 ? 'bg-success' : 'bg-danger')"/>
+                                    </div>
+
+                                    <!-- Bottom-Right Availability Pill -->
+                                    <div class="position-absolute bottom-0 end-0 p-2">
+                                        <span t-att-class="'badge rounded-pill shadow-sm px-2 py-1 ' + (item.qty > 0 ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-light text-muted border')">
+                                            <t t-if="item.qty > 0">Available</t>
+                                            <t t-else="">Out of Stock</t>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="p-3 d-flex flex-column flex-grow-1">
+                                    <div class="fw-bold text-dark mkt-card-title mb-1" t-esc="item.product_name"/>
+                                    <div class="text-muted small mb-2 d-flex align-items-center gap-1">
+                                        <i class="fa fa-barcode text-secondary"/>
+                                        <span class="text-truncate fw-medium" t-esc="item.lot_name"/>
+                                    </div>
+
+                                    <div class="mb-2 d-flex flex-wrap gap-1">
+                                        <span class="badge bg-light text-dark border fw-normal" t-esc="item.category_name"/>
+                                        <span t-if="item.default_code" class="badge bg-light text-muted border fw-normal" t-esc="item.default_code"/>
+                                    </div>
+
+                                    <div class="mb-2 small text-muted d-flex align-items-center gap-1" style="font-size: 0.78rem;">
+                                        <i class="fa fa-arrows-alt text-secondary"/>
+                                        <span>L: <strong class="text-dark" t-esc="item.lot_length || 0"/> × W: <strong class="text-dark" t-esc="item.lot_width || 0"/> × H: <strong class="text-dark" t-esc="item.lot_height || 0"/></span>
+                                    </div>
+
+                                    <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-end gap-2">
+                                        <div>
+                                            <div class="small text-muted" style="font-size: 0.72rem;">Quantity</div>
+                                            <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                                                <t t-esc="item.qty"/> <span class="text-muted fw-normal small" t-esc="item.uom_name"/>
+                                            </div>
+                                        </div>
+                                        <div t-if="item.list_price" class="text-end">
+                                            <div class="small text-muted" style="font-size: 0.72rem;">Price</div>
+                                            <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                                                <t t-esc="item.currency_symbol"/><t t-esc="item.list_price"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Floating Selection Bar -->
+                    <div t-if="state.selectedLotIds.length" class="mkt-selection-bar bg-dark text-white px-4 py-2 rounded-pill shadow-lg d-flex align-items-center gap-3">
+                        <span class="fw-medium">
+                            <t t-esc="state.selectedLotIds.length"/> lot(s) selected
+                        </span>
+                        <button type="button" class="btn btn-success btn-sm rounded-pill px-3" t-on-click="openWhatsAppSelected">
+                            <i class="fa fa-whatsapp me-1"/> Send via WhatsApp
+                        </button>
+                        <button type="button" class="btn btn-outline-light btn-sm rounded-pill" t-on-click="clearSelection">
+                            Clear
+                        </button>
+                    </div>
+                </t>
+
+                <!-- ==================== TAB 2: HISTORY ==================== -->
+                <t t-if="state.activeTab === 'history'">
+                    <!-- History KPI Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm">
+                                <div class="mkt-kpi-label text-muted">TOTAL MESSAGES</div>
+                                <div class="mkt-kpi-value text-dark" t-esc="historyStats.total"/>
+                                <div class="mkt-kpi-sub text-muted">Logged dispatches</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm">
+                                <div class="mkt-kpi-label text-muted">SENT</div>
+                                <div class="mkt-kpi-value text-success" t-esc="historyStats.sent"/>
+                                <div class="mkt-kpi-sub text-muted">Delivered to WhatsApp</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm">
+                                <div class="mkt-kpi-label text-muted">FAILED</div>
+                                <div class="mkt-kpi-value text-danger" t-esc="historyStats.failed"/>
+                                <div class="mkt-kpi-sub text-muted">Requires attention</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="mkt-kpi-card bg-white p-3 rounded-4 border shadow-sm">
+                                <div class="mkt-kpi-label text-muted">UNSAVED NUMBERS</div>
+                                <div class="mkt-kpi-value text-warning" t-esc="historyStats.unsaved"/>
+                                <div class="mkt-kpi-sub text-muted">Direct phone sends</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Filter Bar -->
+                    <div class="bg-white rounded-4 shadow-sm border p-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div class="d-inline-flex bg-light p-1 rounded-3 gap-1">
+                            <button
+                                type="button"
+                                t-att-class="'btn btn-sm rounded-2 px-3 fw-medium ' + (state.historyStateFilter === 'all' ? 'btn-dark text-white' : 'btn-light text-dark bg-transparent border-0')"
+                                t-on-click="() => this.setHistoryStateFilter('all')"
+                            >
+                                All
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="'btn btn-sm rounded-2 px-3 fw-medium ' + (state.historyStateFilter === 'sent' ? 'btn-dark text-white' : 'btn-light text-dark bg-transparent border-0')"
+                                t-on-click="() => this.setHistoryStateFilter('sent')"
+                            >
+                                Sent
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="'btn btn-sm rounded-2 px-3 fw-medium ' + (state.historyStateFilter === 'failed' ? 'btn-dark text-white' : 'btn-light text-dark bg-transparent border-0')"
+                                t-on-click="() => this.setHistoryStateFilter('failed')"
+                            >
+                                Failed
+                            </button>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 flex-grow-1 justify-content-end" style="max-width: 420px;">
+                            <input
+                                type="search"
+                                class="form-control form-control-sm bg-light border-0 rounded-3 py-2 px-3"
+                                placeholder="Search recipient, phone, or message..."
+                                t-att-value="state.historySearch"
+                                t-on-input="onHistorySearchInput"
+                            />
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" t-on-click="() => this.loadHistoryData()">
+                                <i class="fa fa-refresh"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div t-if="state.historyLoading" class="bg-white p-5 rounded-4 shadow-sm border text-center text-muted">
+                        <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                        <div>Loading WhatsApp history...</div>
+                    </div>
+
+                    <!-- Empty -->
+                    <div t-elif="!state.historyLines.length" class="bg-white p-5 rounded-4 shadow-sm border text-center text-muted">
+                        <i class="fa fa-history fa-2x mb-2"/>
+                        <div>No WhatsApp messages have been sent yet.</div>
+                    </div>
+
+                    <!-- History Cards Grid -->
+                    <div t-else="" class="mkt-history-grid">
+                        <t t-foreach="state.historyLines" t-as="line" t-key="line.id">
+                            <div class="mkt-history-card bg-white rounded-4 shadow-sm border p-3 d-flex flex-column justify-content-between" t-on-click="() => this.openHistoryRecord(line.history_id)">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                        <div class="d-flex align-items-center gap-2 min-w-0">
+                                            <div class="mkt-avatar bg-success-subtle text-success fw-bold rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                                                <i class="fa fa-whatsapp"/>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="fw-bold text-dark text-truncate" t-esc="line.recipient_display"/>
+                                                <div class="small text-muted" t-esc="line.mobile"/>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-column align-items-end gap-1 flex-shrink-0">
+                                            <span t-if="line.state === 'sent'" class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Sent</span>
+                                            <span t-elif="line.state === 'failed'" class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle">Failed</span>
+                                            <span t-else="" class="badge rounded-pill bg-light text-muted border" t-esc="line.state"/>
+                                            <span t-if="line.is_unsaved" class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size: 0.7rem;">Unsaved</span>
+                                        </div>
+                                    </div>
+
+                                    <div t-if="line.products_summary or line.lots_summary" class="mb-2 d-flex flex-wrap gap-1">
+                                        <span t-if="line.products_summary" class="badge bg-light text-dark border fw-normal text-truncate" style="max-width: 100%;" t-esc="line.products_summary"/>
+                                        <span t-if="line.lots_summary" class="badge bg-primary-subtle text-primary border border-primary-subtle fw-normal text-truncate" style="max-width: 100%;">
+                                            Lots: <t t-esc="line.lots_summary"/>
+                                        </span>
+                                    </div>
+
+                                    <div class="mkt-history-msg bg-light rounded-3 p-2 small text-dark mb-2" t-esc="line.message"/>
+
+                                    <div t-if="line.error_message" class="small text-danger mb-2">
+                                        <i class="fa fa-exclamation-circle me-1"/>
+                                        <span t-esc="line.error_message"/>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 border-top d-flex justify-content-between align-items-center small text-muted">
+                                    <span>
+                                        <i class="fa fa-clock-o me-1"/>
+                                        <t t-esc="line.date"/>
+                                    </span>
+                                    <span class="text-primary fw-medium">View Details →</span>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- WhatsApp account form additions: Pairing-Code Login & Profile Picture -->
+  <record id="view_owa_account_form_baileys" model="ir.ui.view">
+    <field name="name">owa.account.form.gateway</field>
+    <field name="model">owa.account</field>
+    <field name="inherit_id" ref="open_whatsapp_connector.owa_account_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <notebook position="inside">
+          <page string="WhatsApp Profile &amp; Pairing"
+                invisible="connection_type != 'qr'">
+            <group>
+              <group string="Business Profile Picture">
+                <field name="image_1920" widget="image"/>
+                <button name="action_push_profile_picture" type="object"
+                        string="Upload to WhatsApp" class="btn-primary"
+                        help="Set this image as the WhatsApp profile picture for this account."/>
+                <button name="action_clear_profile_picture" type="object"
+                        string="Clear on WhatsApp" class="btn-secondary"/>
+              </group>
+              <group string="Pairing-Code Login"
+                     invisible="pairing_method != 'code'">
+                <field name="pairing_phone"
+                       placeholder="e.g. 919999999999 (digits only, country code first)"/>
+                <field name="pairing_code" readonly="1"/>
+                <button name="action_request_pairing_code" type="object"
+                        string="Request WhatsApp Pairing Code" class="btn-primary"/>
+              </group>
+            </group>
+          </page>
+        </notebook>
+      </xpath>
+    </field>
+  </record>
+</odoo>

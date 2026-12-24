@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings action scoped to this module so the Settings page lands on
+         our <app name="open_whatsapp_connector"> block. Matches the convention
+         used by every other Odoo addon's Settings menu. -->
+    <record id="action_owa_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'open_whatsapp_connector', 'bin_size': False}</field>
+    </record>
+
+    <!-- Root Menu is defined in owa_menu_root.xml (loaded first so other
+         view files can reference it as `parent=`). -->
+
+    <!-- Dashboard (landing page) -->
+    <menuitem id="menu_owa_dashboard"
+              name="Dashboard"
+              parent="menu_owa_root"
+              action="action_owa_dashboard"
+              sequence="5"/>
+
+    <!-- Messages -->
+    <menuitem id="menu_owa_messages"
+              name="Messages"
+              parent="menu_owa_root"
+              action="owa_message_action"
+              sequence="10"/>
+
+    <!-- Compose: standalone send-to-anyone wizard -->
+    <menuitem id="menu_owa_compose"
+              name="Compose"
+              parent="menu_owa_root"
+              action="action_owa_composer_window"
+              groups="open_whatsapp_connector.group_owa_user"
+              sequence="15"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_owa_accounts"
+              name="Accounts"
+              parent="menu_owa_config"
+              action="owa_account_action"
+              groups="open_whatsapp_connector.group_owa_admin"
+              sequence="10"/>
+
+    <menuitem id="menu_owa_settings"
+              name="Settings"
+              parent="menu_owa_config"
+              action="action_owa_config_settings"
+              groups="base.group_system"
+              sequence="100"/>
+</odoo>

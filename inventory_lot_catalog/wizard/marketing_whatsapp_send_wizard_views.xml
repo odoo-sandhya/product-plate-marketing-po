@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_marketing_whatsapp_send_wizard_form" model="ir.ui.view">
+        <field name="name">marketing.whatsapp.send.wizard.form</field>
+        <field name="model">marketing.whatsapp.send.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send via WhatsApp">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="account_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="partner_ids" widget="many2many_tags" placeholder="Select saved contacts..."/>
+                        </group>
+                        <group>
+                            <field name="phone_numbers" placeholder="e.g. +919876543210, +15551234567 (unsaved numbers)"/>
+                            <field name="lot_ids" widget="many2many_tags" readonly="1" invisible="not lot_ids"/>
+                        </group>
+                    </group>
+                    <group string="Message">
+                        <field name="message" nolabel="1" colspan="2" placeholder="Write your WhatsApp message..." style="min-height: 180px;"/>
+                    </group>
+                    <group string="Attachments">
+                        <field name="attachment_ids" widget="many2many_binary" colspan="2"/>
+                        <field name="media_file" filename="media_filename"/>
+                        <field name="media_filename" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_send_whatsapp" string="Send WhatsApp" type="object" class="btn-success" icon="fa-whatsapp"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

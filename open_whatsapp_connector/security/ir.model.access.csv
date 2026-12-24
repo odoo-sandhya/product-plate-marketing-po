@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_owa_account_user,owa.account.user,model_owa_account,open_whatsapp_connector.group_owa_user,1,0,0,0
+access_owa_account_admin,owa.account.admin,model_owa_account,open_whatsapp_connector.group_owa_admin,1,1,1,1
+access_owa_message_user,owa.message.user,model_owa_message,open_whatsapp_connector.group_owa_user,1,0,0,0
+access_owa_message_admin,owa.message.admin,model_owa_message,open_whatsapp_connector.group_owa_admin,1,1,1,1
+access_owa_composer_user,owa.composer.user,model_owa_composer,open_whatsapp_connector.group_owa_user,1,1,1,1
+access_owa_composer_admin,owa.composer.admin,model_owa_composer,open_whatsapp_connector.group_owa_admin,1,1,1,1

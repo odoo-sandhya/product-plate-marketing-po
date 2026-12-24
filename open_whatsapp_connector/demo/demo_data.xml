@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="demo_account" model="owa.account">
+        <field name="name">demo</field>
+        <field name="label">Demo WhatsApp Account</field>
+        <field name="sidecar_url">http://localhost:3100</field>
+        <field name="session_state">disconnected</field>
+        <field name="phone_number">+15550100100</field>
+        <field name="enabled">False</field>
+        <field name="dm_policy">open</field>
+        <field name="reaction_level">ack</field>
+        <field name="ack_reaction_emoji">👀</field>
+        <field name="send_read_receipts" eval="True"/>
+        <field name="reply_to_mode">first</field>
+        <field name="text_chunk_limit">4000</field>
+        <field name="chunk_mode">newline</field>
+        <field name="media_max_mb">50</field>
+        <field name="notify_user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_owa_root"
+              name="WhatsApp"
+              web_icon="open_whatsapp_connector,static/description/icon.png"
+              groups="open_whatsapp_connector.group_owa_user"
+              sequence="250"/>
+
+    <menuitem id="menu_owa_config"
+              name="Configuration"
+              parent="menu_owa_root"
+              groups="open_whatsapp_connector.group_owa_admin"
+              sequence="100"/>
+</odoo>

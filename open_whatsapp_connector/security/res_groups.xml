@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_open_whatsapp_connector" model="ir.module.category">
+        <field name="name">WhatsApp</field>
+        <field name="sequence">36</field>
+    </record>
+
+    <record id="res_groups_privilege_open_whatsapp_connector" model="res.groups.privilege">
+        <field name="name">WhatsApp</field>
+        <field name="sequence">36</field>
+        <field name="category_id" ref="module_category_open_whatsapp_connector"/>
+    </record>
+
+    <record id="group_owa_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_open_whatsapp_connector"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_owa_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_open_whatsapp_connector"/>
+        <field name="implied_ids" eval="[(4, ref('open_whatsapp_connector.group_owa_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- System administrators automatically get the WhatsApp admin group so
+         the <app groups="...group_owa_admin"> block in res.config.settings
+         renders for them in the Settings sidebar. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('open_whatsapp_connector.group_owa_admin'))]"/>
+    </record>
+</odoo>

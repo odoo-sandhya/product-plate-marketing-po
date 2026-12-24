@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Send queued messages every minute -->
+    <record id="ir_cron_send_owa_queue" model="ir.cron">
+        <field name="name">Open WhatsApp Connector: Send Queued Messages</field>
+        <field name="model_id" ref="model_owa_message"/>
+        <field name="state">code</field>
+        <field name="code">model._send_cron()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+    </record>
+
+    <!-- Sync session statuses every 5 minutes -->
+    <record id="ir_cron_sync_session_status" model="ir.cron">
+        <field name="name">Open WhatsApp Connector: Sync Session Status</field>
+        <field name="model_id" ref="model_owa_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_session_status()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+    </record>
+
+    <!-- Clean old messages daily -->
+    <record id="ir_cron_gc_messages" model="ir.cron">
+        <field name="name">Open WhatsApp Connector: Clean Old Messages</field>
+        <field name="model_id" ref="model_owa_message"/>
+        <field name="state">code</field>
+        <field name="code">model._gc_owa_messages()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">False</field>
+    </record>
+
+    <!-- Phase 8: heartbeat — ping sidecar per account every 5 min -->
+    <record id="ir_cron_heartbeat" model="ir.cron">
+        <field name="name">WhatsApp: Account Heartbeat</field>
+        <field name="model_id" ref="model_owa_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_heartbeat()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+    </record>
+
+    <!-- Phase 26J: Avatar refresh — daily at 03:00 -->
+    <record id="ir_cron_avatar_refresh" model="ir.cron">
+        <field name="name">WhatsApp: Refresh Partner Avatars</field>
+        <field name="model_id" ref="model_owa_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_avatars()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">False</field>
+    </record>
+</odoo>
